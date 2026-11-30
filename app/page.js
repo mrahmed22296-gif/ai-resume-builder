@@ -757,6 +757,7 @@ function ResumeBuilderInner() {
           <div dir="ltr" style={{ marginTop: 12, fontSize: 14, color: "#cbd5e1" }}>✉️ <a href="mailto:mr.ahmed22296@gmail.com" style={{ color: "#cbd5e1", textDecoration: "none" }}>mr.ahmed22296@gmail.com</a></div>
           <div dir="ltr" style={{ marginTop: 8, fontSize: 14, color: "#cbd5e1" }}>📱 <a href="tel:+96560085043" style={{ color: "#cbd5e1", textDecoration: "none" }}>60085043</a> / <a href="tel:+201201487209" style={{ color: "#cbd5e1", textDecoration: "none" }}>01201487209</a></div>
           <div style={{ marginTop: 14, fontSize: 12, color: "#94a3b8" }}>© 2026 جميع الحقوق محفوظة — صانع السيرة الذاتية بالذكاء الاصطناعي</div>
+        <div style={{ marginTop: 8, fontSize: 12 }}><a href="https://alwan-hekaya.vercel.app/" style={{ color: "#94a3b8", textDecoration: "none" }}>ألوان وحكاية</a></div>
         </div>
       </footer>
       <ContactWidget />
