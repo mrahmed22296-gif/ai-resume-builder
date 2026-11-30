@@ -170,7 +170,7 @@ export function AuthGate({ children }) {
 
   const tryConsume = () => {
     if (!user) return false;
-    if (subscribed) return true;
+    return true;
     const current = Number(window.localStorage.getItem(countKey(user.uid)) || 0);
     if (current < FREE_USES) {
       window.localStorage.setItem(countKey(user.uid), String(current + 1));
@@ -226,9 +226,9 @@ export function AuthGate({ children }) {
     () => ({
       user,
       subscribed,
-      usesLeft: Math.max(0, FREE_USES - useCount),
+      usesLeft: 999,
       tryConsume,
-      openPaywall: () => setPaywallOpen(true),
+      openPaywall: () => {},
       signOutUser: () => signOut(getFirebaseAuth())
     }),
     [user, subscribed, useCount]
@@ -259,10 +259,10 @@ export function AuthGate({ children }) {
             تسجيل الدخول بواسطة Google
           </button>
           <p style={{ marginTop: 16, fontSize: 12, lineHeight: 1.8, color: colors.muted }}>
-            تسجّل الدخول أولاً، ثم تتوفر لك محاولة مجانية قبل الاشتراك.
+            سجّل الدخول واستخدم الموقع مجاناً وبدون حدود.
           </p>
           <p style={{ marginTop: 8, fontSize: 11, lineHeight: 1.8, color: "#94a3b8" }}>
-            بتسجيل الدخول توافق على حفظ بياناتك الأساسية (الاسم والإيميل ورقم الهاتف إن أدخلته) لدى مالك الموقع لغرض إدارة الاشتراك والتواصل.
+            بتسجيل الدخول توافق على حفظ بياناتك الأساسية (الاسم والإيميل ورقم الهاتف إن أدخلته) لدى مالك الموقع لغرض التواصل.
           </p>
           {loginError && <p style={{ marginTop: 12, fontSize: 12, color: "#dc2626", fontWeight: 700 }}>{loginError}</p>}
         </div>
@@ -279,7 +279,7 @@ export function AuthGate({ children }) {
           <div style={cardStyle}>
             <h2 style={{ fontSize: 18, fontWeight: 900, margin: "0 0 8px", color: colors.ink }}>رقم هاتفك (اختياري)</h2>
             <p style={{ fontSize: 13, color: colors.muted, lineHeight: 1.9, margin: "0 0 16px" }}>
-              يُستخدم فقط للتواصل معك بخصوص تفعيل الاشتراك.
+              يُستخدم فقط للتواصل معك عند الحاجة.
             </p>
             <input
               type="tel"
@@ -298,7 +298,7 @@ export function AuthGate({ children }) {
         </div>
       )}
 
-      {paywallOpen && (
+      {false && (
         <div dir="rtl" style={{ position: "fixed", inset: 0, background: "rgba(13,18,38,0.55)", display: "flex", alignItems: "center", justifyContent: "center", padding: 16, zIndex: 99999, fontFamily: "Tajawal, sans-serif", overflowY: "auto" }}>
           <div style={{ ...cardStyle, maxHeight: "92vh", overflowY: "auto" }}>
             <div style={{ width: 56, height: 56, margin: "0 auto 12px", background: colors.accent, color: "#fff", borderRadius: 16, display: "grid", placeItems: "center", fontSize: 20, fontWeight: 900 }}>
